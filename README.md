@@ -24,3 +24,5 @@ python \src\sim.py [args...]
 python \src\simp.py -h
 ```
 8. The step above will give you a list of arguments. Enjoy!
+
+P.S. If you get errors about an output directory not being found, make sure to either specify a directory with -o C:\your\file\path or make sure that a directory called 'output' exists in this workspace as that is default.

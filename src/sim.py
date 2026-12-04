@@ -155,7 +155,7 @@ if __name__ == "__main__":
         metavar=("START", "STOP", "STEP"),
         help="run once per bit count from START through STOP by STEP",
     )
-    parser.add_argument("-s", type=int, help="number of simulations to run with -n (default: 1)")
+    parser.add_argument("-s", default=1, type=int, help="number of simulations to run with -n (default: 1)")
     parser.add_argument("-shots", type=int, default=1, help="number of shots for each simulation (default: 1)")
     parser.add_argument("-o", type=str, default="output/", help="output directory for plots")
     eve_variance = parser.add_mutually_exclusive_group(required=False)
@@ -167,8 +167,9 @@ if __name__ == "__main__":
         metavar=("START", "STOP", "STEP"),
         help="run a set of simulations per eve fraction from START through STOP by STEP, will save a figure that relates the error rate to the eve fraction."
     )
+    parser.add_argument("--debug", "-d", action="store_true", help="print out debug information for each simulation")
     parser.add_argument("--save_circuit", action="store_true", help="save each quantum circuit as an image at the output directory")
-    parser.add_argument("--debug", "-d", action="store_true", help="enable debug mode for detailed output")
+    parser.add_argument("--explainatory_run", action="store_true", help="THIS WILL IGNORE THE ANY ARGUMENT THAT WOULD CAUSE MULTIPLE SIMULATIONS TO RUN. This will run one simulation and print out the bases and bits for Alice, Bob, and Eve (if applicable) and a key, no other figures will be generated.")
     args = parser.parse_args()
 
     if args.n is not None and args.n <= 0:
